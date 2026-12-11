@@ -333,6 +333,16 @@ clearHistoryBtn.addEventListener("click", () => {
   renderHistory();
 });
 
+// прокрутка до input
+amountInput.addEventListener("focus", () => {
+  setTimeout(() => {
+    amountInput.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  });
+});
+
 amountInput.addEventListener("input", () => calculateAndRender(false));
 fromSelect.addEventListener("change", () => {
   calculateAndRender(false);
